@@ -679,7 +679,7 @@ function barSvg(labels,vals,colors,target,H,W0,SC){
 function renderEnpi(){
   const box=document.getElementById('enpi-list'); if(!box) return; const L=items();
   if(enpiSel>=L.length) enpiSel=0; const it=L[enpiSel];
-  box.innerHTML=L.map((x,i)=>`<button class="${i===enpiSel?'on':''}" data-i="${i}"><span class="rd"></span>${x.name}</button>`).join('');
+  box.innerHTML=L.map((x,i)=>`<button class="${i===enpiSel?'on':''}" data-i="${i}"><span class="rd"></span>${x.name}${x.target==null?' (ภาพรวม)':''}</button>`).join('');
   box.querySelectorAll('button').forEach(b=>b.onclick=()=>{enpiSel=+b.dataset.i;renderEnpi();});
   const hasT=it.target!=null, avg=hasT?it.target:((it.acc&&it.acc[1]!=null)?it.acc[1]:null);   // EnPI = ค่าเป้าหมายของรายการ (T) ตามไฟล์ KPI · รายการที่ไม่มี T (กลุ่มภาพรวม) ใช้ ACC ปีก่อนเป็นค่าอ้างอิง
   const d=dp(avg||0), f=v=>v==null?'–':v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
