@@ -147,6 +147,11 @@ body.dragging .xlbox{outline:3px dashed var(--brand);outline-offset:3px}
 .gal.g1{grid-template-columns:minmax(0,380px)}.gal.g1 img{aspect-ratio:3/4}.gal.gw{grid-template-columns:repeat(2,minmax(0,1fr))}.gal.gw img{aspect-ratio:16/9}@media (max-width:900px){.gal.g1{grid-template-columns:1fr}}
 
 body.on-enpi #xlmsg{display:none!important}
+.navl.t{margin-top:10px}
+/* หัวข้อกลุ่มเมนู: ปรับให้อ่านง่ายขึ้นเล็กน้อย */
+aside nav .navl{font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:none;opacity:1;color:#0b2f57;padding:4px 12px 6px}.navsep{height:1px;background:rgba(0,0,0,.12);margin:8px 12px}
+.yrg{margin-left:auto;font-size:13px;color:var(--ink-2)}.yrg select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;margin-left:6px}
+.y-cover{font-weight:600;color:var(--ink-2)}.ylg{display:flex;gap:14px;font-size:12.5px;color:var(--ink-2);margin:2px 0 6px}.ylg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
 </style>
 </head>
 <body>
@@ -154,9 +159,15 @@ body.on-enpi #xlmsg{display:none!important}
 <aside>
   <div class="brand"><div class="logo" id="logo">SINGHA<small>สิงห์</small></div><span>สุราษฎร์ธานี<br>เบเวอเรช</span></div>
   <nav>
+    <div class="navl">รายเดือน</div>
     <button data-p="dash" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>ภาพรวมการผลิต</button>
     <button data-p="sec" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg>SEC (MJ/L)</button>
     <button data-p="elec" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>ไฟฟ้า &amp; Solar</button>
+    <div class="navl t">รายปี</div>
+    <button data-p="y-dash" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>ภาพรวมการผลิต</button>
+    <button data-p="y-sec" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg>SEC (MJ/L)</button>
+    <button data-p="y-elec" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>ไฟฟ้า &amp; Solar</button>
+    <div class="navsep"></div>
     <button data-p="enpi" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="8" y="11" width="3" height="6"/><rect x="14" y="7" width="3" height="10"/></svg>Energy Consumption</button>
     <button data-p="iso" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 14l2 2 4-4"/></svg>ISO 50001</button>
     <button data-p="pic" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>Picture</button>
@@ -209,6 +220,27 @@ body.on-enpi #xlmsg{display:none!important}
   </div>
 </section>
 
+<section class="page" id="p-y-dash">
+<div class="card enpi-head"><h2>ภาพรวมการผลิต · รายปี <span class="y-year"></span></h2></div>
+<div class="enpi-up"><label class="upbtn" for="y-xl-1">นำเข้าไฟล์ข้อมูลรายปี (.xls/.xlsx)</label><input id="y-xl-1" class="y-xl" type="file" accept=".xls,.xlsx" hidden><span class="y-msg">ข้อมูลเริ่มต้นจาก SEC_year_2026.xls</span><span class="y-cover"></span><label class="yrg">ช่วงเดือน <select class="y-range"><option value="all">ทั้งปี</option><option value="0">Q1 (ม.ค.–มี.ค.)</option><option value="1">Q2 (เม.ย.–มิ.ย.)</option><option value="2">Q3 (ก.ค.–ก.ย.)</option><option value="3">Q4 (ต.ค.–ธ.ค.)</option></select></label></div>
+<div class="kpis5" id="yk-dash"></div>
+<div class="grid"><div class="card c8"><h3>ยอดผลิตรายเดือน (ลิตร)</h3><div class="hint">Glass + PET</div><div id="yc-prod"></div></div><div class="card c4"><h3>ยอดผลิตแยกชนิด</h3><div class="hint">ล้านลิตร ในช่วงที่เลือก</div><div class="hbars" id="yc-mix"></div></div><div class="card c6"><h3>LPG รายเดือน (MJ)</h3><div class="hint">Production + CIP/Up Washer</div><div id="yc-lpg"></div></div><div class="card c6"><h3>Energy Saving Management – SEC รายเดือน (MJ/L)</h3><div class="hint">(ไฟฟ้า MJ + LPG MJ) ÷ ยอดผลิตรวม · เส้นประ = ค่ารวมช่วงที่เลือก</div><div id="yc-esm"></div></div></div>
+<details class="card"><summary>ตารางข้อมูลรายเดือน</summary><div class="tbl" id="yt-dash"></div></details>
+</section>
+<section class="page" id="p-y-sec">
+<div class="card enpi-head"><h2>SEC (MJ/L) · รายปี <span class="y-year"></span></h2></div>
+<div class="enpi-up"><label class="upbtn" for="y-xl-2">นำเข้าไฟล์ข้อมูลรายปี (.xls/.xlsx)</label><input id="y-xl-2" class="y-xl" type="file" accept=".xls,.xlsx" hidden><span class="y-msg">ข้อมูลเริ่มต้นจาก SEC_year_2026.xls</span><span class="y-cover"></span><label class="yrg">ช่วงเดือน <select class="y-range"><option value="all">ทั้งปี</option><option value="0">Q1 (ม.ค.–มี.ค.)</option><option value="1">Q2 (เม.ย.–มิ.ย.)</option><option value="2">Q3 (ก.ค.–ก.ย.)</option><option value="3">Q4 (ต.ค.–ธ.ค.)</option></select></label></div>
+<div class="kpis4" id="yk-sec"></div>
+<div class="grid"><div class="card c12"><h3>SEC รายเดือนแยกตามพลังงาน (MJ/L)</h3><div class="hint">ไฟฟ้า + LPG ÷ ยอดผลิตรวม (Glass+PET) · เดือนที่ยังไม่มีข้อมูลไม่แสดง</div><div id="yc-secstack"></div></div><div class="card c6"><h3>ความเข้มข้นไฟฟ้า (kWh / 1,000 L)</h3><div class="hint">ไฟฟ้าหน่วยงาน (ไม่รวมพรีฟอร์ม) ÷ ยอดผลิต</div><div id="yc-kwhkl"></div></div><div class="card c6"><h3>SEC ไฟฟ้าแยกหน่วยงาน (MJ/L)</h3><div class="hint">kWh × 3.6 ÷ ยอดผลิตรวมในช่วงที่เลือก · ไม่รวมพรีฟอร์ม</div><div class="hbars" id="yc-secdept"></div></div></div>
+<details class="card"><summary>ตาราง SEC รายเดือน</summary><div class="tbl" id="yt-sec"></div></details>
+</section>
+<section class="page" id="p-y-elec">
+<div class="card enpi-head"><h2>ไฟฟ้า & Solar · รายปี <span class="y-year"></span></h2></div>
+<div class="enpi-up"><label class="upbtn" for="y-xl-3">นำเข้าไฟล์ข้อมูลรายปี (.xls/.xlsx)</label><input id="y-xl-3" class="y-xl" type="file" accept=".xls,.xlsx" hidden><span class="y-msg">ข้อมูลเริ่มต้นจาก SEC_year_2026.xls</span><span class="y-cover"></span><label class="yrg">ช่วงเดือน <select class="y-range"><option value="all">ทั้งปี</option><option value="0">Q1 (ม.ค.–มี.ค.)</option><option value="1">Q2 (เม.ย.–มิ.ย.)</option><option value="2">Q3 (ก.ค.–ก.ย.)</option><option value="3">Q4 (ต.ค.–ธ.ค.)</option></select></label></div>
+<div class="kpis4" id="yk-elec"></div>
+<div class="grid"><div class="card c8"><h3>PEA vs Solar Rooftop รายเดือน (kWh)</h3><div class="hint">PEA + Solar Rooftop</div><div id="yc-ps"></div></div><div class="card c4"><h3>สัดส่วน Solar (%)</h3><div class="hint">Solar ÷ (PEA + Solar)</div><div id="yc-share"></div></div><div class="card c6"><h3>ผลประหยัดจาก Solar รายเดือน (บาท)</h3><div class="hint">ตามแถว "ผลประหยัดรายเดือน" ในไฟล์</div><div id="yc-save"></div></div><div class="card c6"><h3>ไฟฟ้าแยกหน่วยงาน (kWh)</h3><div class="hint">ช่วงที่เลือก</div><div class="hbars" id="yc-dept"></div></div></div>
+<details class="card"><summary>ตารางไฟฟ้ารายเดือน</summary><div class="tbl" id="yt-elec"></div></details>
+</section>
 <section class="page" id="p-enpi">
   <div class="card enpi-head"><h2>กราฟแสดงค่า Energy Consumption ปี <span id="enpi-year">2026</span></h2></div>
   <div class="enpi-up"><label class="upbtn" for="enpi-xl">นำเข้าไฟล์ KPI (.xlsx)</label><input id="enpi-xl" type="file" accept=".xls,.xlsx" hidden><span id="enpi-msg">ข้อมูลเริ่มต้นจาก Energy5.xlsx · เลือกไฟล์ใหม่เพื่ออัปเดต</span></div>
@@ -371,7 +403,7 @@ function hbars(el,items,color,unit,d=0){
 }
 
 function renderAll(){
-  renderKPIs(); renderNew(); if(window.renderEnpi) renderEnpi();
+  renderKPIs(); renderNew(); if(window.renderEnpi) renderEnpi(); if(window.renderYear) renderYear();
   chart(document.getElementById('ch-prod'),{type:'bar',unit:'L',aria:'ยอดผลิตรายวัน Glass และ PET',series:[{n:'Glass',c:'--c-glass',v:mv(D.glass)},{n:'PET',c:'--c-pet',v:mv(D.pet)}]});
   chart(document.getElementById('ch-lpg'),{type:'bar',unit:'MJ',h:210,aria:'LPG รายวัน',series:[{n:'LPG',c:'--c-lpg',v:mv(D.lpg_tot)}]});
   chart(document.getElementById('ch-steam'),{type:'bar',unit:'MJ',h:210,aria:'Steam รายวัน',series:[{n:'Steam',c:'--c-steam',v:mv(D.steam_mj)}]});
@@ -427,7 +459,7 @@ function renderNew(){
 function showPage(p){
   document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id==='p-'+p));
   document.querySelectorAll('aside nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));
-  document.querySelector('.bar').style.display=['pic','iso','enpi'].includes(p)?'none':'';document.body.classList.toggle('on-enpi',p==='enpi');history.replaceState(null,'','#'+p); window.scrollTo(0,0); requestAnimationFrame(renderAll);
+  document.querySelector('.bar').style.display=(['pic','iso','enpi'].includes(p)||p.startsWith('y-'))?'none':'';document.body.classList.toggle('on-enpi',p==='enpi'||p.startsWith('y-'));{const tg=document.querySelector('.hero .tag'); if(tg){ if(p.startsWith('y-')){ if(!tg.dataset.m) tg.dataset.m=tg.textContent; tg.textContent='ENERGY CONSUMPTION · YEAR '+(window.getYearData?getYearData().year:''); } else if(tg.dataset.m){ tg.textContent=tg.dataset.m; delete tg.dataset.m; } }}history.replaceState(null,'','#'+p); window.scrollTo(0,0); requestAnimationFrame(renderAll);
 }
 document.querySelectorAll('aside nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.p));
 ['isoimg','zimg'].forEach(id=>document.getElementById(id).src=ISO_SRC);
@@ -600,7 +632,7 @@ $('xlreset').onclick=()=>{
 };
 ['dragenter','dragover'].forEach(ev=>window.addEventListener(ev,e=>{ if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){ e.preventDefault(); document.body.classList.add('dragging'); } }));
 ['dragleave','drop'].forEach(ev=>window.addEventListener(ev,e=>{ if(ev==='drop'||!e.relatedTarget) document.body.classList.remove('dragging'); }));
-window.addEventListener('drop',e=>{ if(e.dataTransfer&&e.dataTransfer.files.length){ e.preventDefault(); (location.hash==='#enpi'&&window.importEnpi?importEnpi:loadExcel)(e.dataTransfer.files[0]); } });
+window.addEventListener('drop',e=>{ if(e.dataTransfer&&e.dataTransfer.files.length){ e.preventDefault(); (location.hash==='#enpi'&&window.importEnpi?importEnpi:/^#y-/.test(location.hash)&&window.importYear?importYear:loadExcel)(e.dataTransfer.files[0]); } });
 (function(){
 // อ่านไฟล์ KPI รายเดือน (Energy*.xlsx): หัวตาราง Jan–Dec, ชื่อรายการ, หน่วย, ค่าเป้า (T), ค่ารายเดือน
 function parseEnpi(wb, fname){
@@ -707,9 +739,136 @@ renderEnpi();
 window.renderEnpi=renderEnpi; window.importEnpi=importEnpi;
 })();
 
+// อ่านไฟล์ข้อมูลรายปี (SEC_year_20xx.xls): หาแถวจาก "ชื่อหัวข้อ" ไม่ผูกกับเลขแถว; คอลัมน์เดือน JANUARY–DECEMBER
+function parseYear(wb, fname){
+  const sn = wb.SheetNames.find(n=>/data\s*base/i.test(n)) || wb.SheetNames[0];
+  const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:null,raw:true});
+  const norm = s => String(s==null?'':s).replace(/\s+/g,' ').trim().toLowerCase();
+  const at = (r,c) => (rows[r]||[])[c];
+  const find = (cols,label,from=0,start=false) => { for(let r=from;r<rows.length;r++) for(const c of cols){ const t=norm(at(r,c)); if(start?t.startsWith(label):t===label) return r; } throw new Error('ไม่พบแถว "'+label+'" ในชีต '+sn); };
+  let hdr=-1, mc=-1;
+  for(let r=0;r<rows.length&&hdr<0;r++) for(let c=0;c<8;c++) if(norm(at(r,c))==='january'){hdr=r;mc=c;break;}
+  if(hdr<0) throw new Error('ไม่พบหัวตารางเดือน JANUARY–DECEMBER');
+  const num = v => (typeof v==='number'&&isFinite(v)) ? v : null;
+  const ser = r => Array.from({length:12},(_,i)=>num(at(r,mc+i)));
+  const o = {};
+  const kr = find([1],'รวม (kwh)',hdr); o.kwh = ser(kr);
+  o.pea = ser(find([1,2],'by pea',hdr)); o.solar = ser(find([1,2],'by solar',hdr));
+  try{ o.saving = ser(find([1],'ผลประหยัดรายเดือน',hdr,true)); }catch(e){ o.saving = Array(12).fill(null); }
+  const p0 = find([1],'ยอดผลิต',hdr), g = find([1,2],'glass',p0), pe = find([1,2],'pet',g), tt = find([1,2],'total',pe);
+  o.glass = ser(g); o.pet = ser(pe); o.total = ser(tt);
+  o.lpg = ser(find([1],'lpg (mj)',hdr,true)+1);
+  o.depts = []; let grp = '';
+  for(let r=hdr+1;r<kr;r++){
+    const name = String(at(r,1)==null?'':at(r,1)).replace(/\s+/g,' ').trim(); if(!name) continue;
+    const vals = ser(r), anyNum = vals.some(v=>v!=null), anyStr = Array.from({length:12},(_,i)=>at(r,mc+i)).some(v=>typeof v==='string'&&v.trim());
+    if(!anyNum&&!anyStr){ grp = name; continue; }
+    if(anyNum) o.depts.push({name, group:grp, vals});
+  }
+  // ปีอ่านจากค่าในไฟล์ Excel (ไม่ใช้ชื่อไฟล์): ตัวเลขปี 4 หลักที่อยู่เหนือหัวตารางเดือน (เช่น เซลล์ B3)
+  let year = null;
+  const asYear = v => { let n = typeof v==='number' ? v : (typeof v==='string' && /^\s*\d{4}\s*$/.test(v) ? +v : null); if(n==null||!isFinite(n)) return null; n=Math.round(n); return (n>=1900&&n<=2700)?n:null; };
+  for(let r=0;r<hdr&&year==null;r++) for(const v of (rows[r]||[])){ const y=asYear(v); if(y!=null){year=y;break;} }
+  for(let r=0;r<hdr&&year==null;r++) for(const v of (rows[r]||[])){ const m=typeof v==='string'&&v.match(/(?:Year|ปี)\s*(\d{4})/i); if(m){year=+m[1];break;} }
+  if(year!=null&&year>2400) year-=543;
+  o.year = year!=null ? year : new Date().getFullYear();
+  if(!o.total.some(v=>v>0)) throw new Error('ไม่พบตัวเลขยอดผลิตในไฟล์');
+  return o;
+}
+
+// ข้อมูลรายปีเริ่มต้น (จาก SEC_year_2026.xls) — นำเข้าไฟล์ใหม่ทับได้ในหน้าเว็บ
+const YEARDATA={"kwh":[399508.82673721504,467845.51481308864,563557.8422853478,525209.9436063577,478742.8392805711,368725.1032520421,400889.18321711826,522385.49962023174,506087.10393369244,472019.50708177534,528048.5465573235,0],"pea":[366930,461745.0000000002,540089.9999999999,490274.9999999998,469440,314550,408060.00000000006,535950,493560.00000000006,523710,586260,0],"solar":[91430.27,113360.97000000002,134090.95999999993,130145.14999999998,95555.12,93375.32,96445.69000000002,109633.07999999999,104984.87000000002,84825.68,84044.43,0],"saving":[36937.829079999996,31854.43257000002,14884.096559999962,22124.675499999987,28570.980879999992,68444.10955999997,54106.03209,27079.370759999983,31915.40047999999,25787.006719999983,25549.506719999983,0],"glass":[5117970.6,4227518.4,5309482.2,5377242.6,5053162.2,4140633,3988619.4,4677960.6,5920227,4091652.6,4498377,null],"pet":[7700783.4,8170965,9104994,11371734,6135478.2,6340537.8,6767137.8,9444735,9484711.2,9033307.2,8777077.2,null],"total":[12818754,12398483.4,14414476.2,16748976.6,11188640.4,10481170.8,10755757.2,14122695.6,15404938.2,13124959.799999999,13275454.2,0],"lpg":[536742.324,490172.35500000004,551892.069,389722.851,505545.25500000006,415767.51900000003,374007.78,416774.196,494491.64400000003,462977.199,404599.851,null],"depts":[{"name":"Line Pet ใหม่","group":"แผนกผลิต","vals":[78196.19337018745,101538.64323966276,116054.66333334992,109605.77857416192,79488.6030710919,67729.25110006693,77142.5755553135,104072.02792726105,97195.77205889582,99385.95108093516,107655.15643203186,null]},{"name":"Line SW ใหม่","group":"แผนกผลิต","vals":[65935.19890892426,61922.38972695505,84781.65369429148,79603.7945654125,90814.34346231542,63079.85109405699,63469.71906033685,80311.98266016002,84452.64756346829,65478.122342331306,81204.97969167645,null]},{"name":"AHU New Pet Line","group":"แผนกผลิต","vals":[28153.73196610304,37527.85472729827,43867.37399929014,38627.83355999854,31443.337845240458,25358.628071941945,29898.35915252271,38369.525360394204,35179.928771955514,33181.11825420618,35798.326646380476,null]},{"name":"AHU New Soda Line","group":"แผนกผลิต","vals":[21177.70857251406,22850.51131514673,31560.60173605318,30901.31415690554,34356.35133213008,21489.962718450482,22543.25515053275,29069.86019533309,30378.96318367426,24391.278534097622,30431.398712050395,null]},{"name":"โรงกรองน้ำใหม่","group":"หน่วยโรงกรองน้ำ","vals":[9618.953978042524,10064.297687123782,12793.57949756445,11782.104899613922,14099.263316275334,10703.758641919354,11787.113301387464,14369.437192135289,13678.194877976846,12078.762510305078,12955.29897331306,null]},{"name":"โรงกรองน้ำเก่า","group":"หน่วยโรงกรองน้ำ","vals":[17780.452197458446,19443.046674759396,24136.537765933906,22005.719854357245,21045.046040869005,13872.12513863465,14429.14260443781,26282.766908492486,24371.229237672218,22800.486165713566,25943.109362718293,null]},{"name":"บ่อบำบัดน้ำเสีย","group":"หน่วยโรงกรองน้ำ","vals":[2379.5406287195974,2661.8476614274077,3284.3891748145425,2418.8929300716263,2946.3673079616296,2524.297335501521,2606.7831262878685,2967.436619582944,2715.3341198833446,2804.7506735515553,3306.753802294862,null]},{"name":"Laboratory","group":"แผนกควบคุมคุณภาพ","vals":[4614.524816818661,5843.060507326079,8179.294092799919,7606.162761629968,7543.195963458298,6166.576870369208,5950.909620221988,7042.251299202736,6547.306972775627,5674.975649943718,5674.061813070358,null]},{"name":"Boiler","group":"แผนกวิศวกรรม-ซ่อมบำรุง หน่วยต้นกำลัง (Boiler,Hi-Pressure,Air Compressor)","vals":[2524.1870795770756,2687.413578422281,1857.4488261149977,2032.0388822194764,2931.7647489495034,1901.5102499133172,1205.3215701359984,1468.5540662461294,1217.6179268756423,2228.1868173134467,2402.108213527699,null]},{"name":"Hi-Pressure","group":"แผนกวิศวกรรม-ซ่อมบำรุง หน่วยต้นกำลัง (Boiler,Hi-Pressure,Air Compressor)","vals":[66620.27682386064,83258.45658777289,94550.93434397982,93960.74690268538,64617.4182732441,56443.21969216463,62301.462087048916,88650.66774461143,81527.7909422427,82069.73685810402,90374.81714860609,null]},{"name":"Air Compressor ใหม่","group":"แผนกวิศวกรรม-ซ่อมบำรุง หน่วยต้นกำลัง (Boiler,Hi-Pressure,Air Compressor)","vals":[45190.63959912432,56247.64575500437,68180.75203233461,59419.75325346337,59090.77659855148,38325.72239399248,46030.75870164034,60860.05058210783,63543.70339709502,55033.1919555171,60438.55218699969,null]},{"name":"Air Compressor เก่า","group":"แผนกวิศวกรรม-ซ่อมบำรุง หน่วยต้นกำลัง (Boiler,Hi-Pressure,Air Compressor)","vals":[4942.812153429077,3318.7168407441036,2685.006013609187,3823.323505551668,4124.336258795637,8290.905829913358,5783.095423667796,4371.9296022583485,3458.663976381146,7258.722042538623,8228.145460825766,null]},{"name":"สำนักงานจัดซื้อ - พัสดุ","group":"แผนกจัดซื้อ-พัสดุ","vals":[1245.0215981710526,1316.6902161906803,1632.232211519619,1587.1014096422145,1708.1929039292809,1834.9711069516109,1533.364553740712,1515.211640563793,1485.0713836469251,1539.1788367466975,1578.687937394141,null]},{"name":"พื้นที่จัดเก็บสินค้า","group":"แผนกคลังสินค้า","vals":[6310.857743303144,7522.596693740635,8783.296860592423,7745.573224960485,8296.31145074016,7096.8286547621265,7769.849255318651,8400.25691303004,7629.22644940782,8076.567851445746,8294.850285067138,null]},{"name":"Battery Charger (VC)","group":"แผนกคลังสินค้า","vals":[8093.080438159395,8191.020575756125,10276.595483351692,8906.637324039295,8678.232952938793,6790.54964289027,7430.833405363407,8946.063302243732,8983.42331671782,7966.395325588341,8571.814761972844,null]},{"name":"อาคารสำนักงานอาคารผลิตใหม่","group":"อาคารสำนักงาน","vals":[16093.990393631833,20815.751420830424,25482.95880355895,21182.676701602428,19280.314743163563,15499.62112872256,17602.867549808907,20269.705531789972,19994.207544355915,19798.74970968318,20622.26588165133,null]},{"name":"อาคารสำนักงานอาคารผลิตเก่า","group":"อาคารสำนักงาน","vals":[20631.656469190457,22635.57160492765,25450.52441618892,24000.49110004217,28278.983010916425,21617.323581790683,23403.773099352467,25417.77207481854,23728.022210667506,22253.332473753988,24568.21924774311,null]},{"name":"ผลิตพรีฟอร์ม","group":"แผนกผลิตพรีฟอร์ม","vals":[58851.443262784975,107260.45518691142,110623.11771465202,95210.2063936422,86252.28071942895,39200.21674795791,103616.50678288183,123197.58037976823,92457.76606630767,136516.17291822465,142255.88344267642,null]}],"year":2026};
+
+// หน้าแสดงผลรายปี 3 หน้า: ภาพรวมการผลิต / SEC (MJ/L) / ไฟฟ้า & Solar  (ต้องโหลดหลัง year_parse.js และ year_data.js)
+(function(){
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], QS=[[0,1,2],[3,4,5],[6,7,8],[9,10,11]];
+let Y=YEARDATA, range='all';
+const R=()=>range==='all'?[...Array(12).keys()]:QS[+range];
+const ok=i=>(Y.total[i]||0)>0, sumR=(a,r)=>r.reduce((s,i)=>s+(a[i]||0),0);
+const f=(v,d=0)=>v==null||!isFinite(v)?'–':v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const $=id=>document.getElementById(id);
+function nice(mx){ const p=Math.pow(10,Math.floor(Math.log10(mx))); let st=p; for(const s of [0.1,0.2,0.25,0.5,1,2,2.5,5,10]) if(mx/(s*p)<=5){st=s*p;break;} return {step:st,max:Math.ceil(mx/st)*st}; }
+const tick=v=>v>=1e6?+(v/1e6).toFixed(3)+'M':v>=1e3?+(v/1e3).toFixed(3)+'k':+v.toFixed(6);
+function chart(el,o){ // o: {series:[{n,c,v}], line, stack, unit, d, ref, H}
+  const H=o.H||260, W=Math.max(300,el.clientWidth||700), m={l:54,r:10,t:12,b:26}, iw=W-m.l-m.r, ih=H-m.t-m.b, band=iw/12, S=o.series, I=[...Array(12).keys()];
+  const top=i=>o.stack?S.reduce((s,x)=>s+(x.v[i]||0),0):Math.max(...S.map(x=>x.v[i]||0));
+  const sc=nice(Math.max(1e-9,...I.map(top),o.ref||0)*1.06), y=v=>m.t+ih-v/sc.max*ih; let g='';
+  for(let t=0;t<=sc.max+1e-9;t+=sc.step) g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="var(--ink-3)">${tick(t)}</text>`;
+  g+=`<rect class="hl" x="0" y="${m.t}" width="${band}" height="${ih}" fill="var(--hover)" style="display:none;pointer-events:none"/>`;
+  I.forEach(i=>{ g+=`<text x="${m.l+band*i+band/2}" y="${H-8}" text-anchor="middle" font-size="11.5" fill="var(--ink-3)">${MN[i]}</text>`; });
+  if(!o.line){ I.forEach(i=>{ let acc=0; const bw=o.stack?band*0.66:band*0.7/S.length;
+    S.forEach((s,k)=>{ const v=s.v[i]; if(v==null) return; const x=o.stack?m.l+band*i+(band-bw)/2:m.l+band*i+band*0.15+bw*k, y0=o.stack?acc:0, h=Math.max(0,v/sc.max*ih);
+      g+=`<rect x="${x}" y="${y(y0+v)}" width="${bw}" height="${h}" rx="2" fill="${s.c}"></rect>`; if(o.stack) acc+=v; }); }); }
+  else S.forEach(s=>{ let d='',pen=false,dots=''; I.forEach(i=>{ const v=s.v[i]; if(v==null){pen=false;return;} const x=m.l+band*i+band/2; d+=(pen?'L':'M')+x+' '+y(v); pen=true; dots+=`<circle cx="${x}" cy="${y(v)}" r="3.5" fill="${s.c}"></circle>`; }); g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2.5"/>${dots}`; });
+  if(o.ref!=null) g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(o.ref)}" y2="${y(o.ref)}" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  const lg=S.length>1?`<div class="ylg">${S.map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')}</div>`:'';
+  el.innerHTML=lg+`<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block" role="img">${g}</svg>`;
+  const svg=el.querySelector('svg'), hl=svg.querySelector('.hl');
+  const html=i=>{ const rows=S.filter(s=>s.v[i]!=null); if(!rows.length) return '';
+    let h=`<b>${MN[i]} ${Y.year}</b>`+rows.map(s=>`<div class="r"><span><i style="background:${s.c}"></i>${s.n}</span><span>${f(s.v[i],o.d)} ${o.unit||''}</span></div>`).join('');
+    if(o.stack&&rows.length>1) h+=`<div class="r"><span>รวม</span><span><b style="display:inline">${f(top(i),o.d)}</b> ${o.unit||''}</span></div>`; return h; };
+  svg.onmousemove=e=>{ const r=svg.getBoundingClientRect(), i=Math.floor(((e.clientX-r.left)*W/r.width-m.l)/band), h=(i>=0&&i<12)?html(i):'';
+    if(!h){ hl.style.display='none'; hideTip(); return; } hl.setAttribute('x',m.l+band*i); hl.style.display=''; showTip(h,e); };
+  svg.onmouseleave=()=>{ hl.style.display='none'; hideTip(); };
+}
+const col=n=>`var(--${n})`;
+const secArr=fn=>Y.total.map((t,i)=>t>0?fn(i)/t:null);
+function table(el,heads,rows){ el.innerHTML='<table><thead><tr>'+heads.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+rows.map((r,i)=>`<tr class="${R().includes(i)?'':'dim'}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')+'</tbody></table>'; }
+function render(){
+  if(!$('yk-dash')) return;
+  const r=R(), vr=r.filter(ok), P=sumR(Y.total,vr), G=sumR(Y.glass,vr), PT=sumR(Y.pet,vr), L=sumR(Y.lpg,vr), E=sumR(Y.kwh,vr)*3.6;
+  const kwhAll=sumR(Y.kwh,r), pea=sumR(Y.pea,r), sol=sumR(Y.solar,r), sav=sumR(Y.saving,r), per=x=>P>0?x/P:null;
+  document.querySelectorAll('.y-year').forEach(e=>e.textContent=Y.year);
+  const got=[...Array(12).keys()].filter(ok); document.querySelectorAll('.y-cover').forEach(e=>e.textContent=got.length?`ข้อมูล ${MN[got[0]]}–${MN[got[got.length-1]]} ${Y.year} (${got.length} เดือน)`:'');
+  // --- หน้า 1: ภาพรวมการผลิต
+  $('yk-dash').innerHTML=[kc('ยอดผลิตรวม',f(P/1e6,2),'ล้านลิตร',`Glass ${f(G/1e6,2)} · PET ${f(PT/1e6,2)} ล้านลิตร`,'hero2'),
+    kc('สัดส่วน Glass',f(P>0?G/P*100:null,1),'%',`PET ${f(P>0?PT/P*100:null,1)}%`),
+    kc('LPG',f(L/49.59,0),'kg',`${f(L,0)} MJ · ${f(per(L),3)} MJ/L`),
+    kc('SEC รวม (ESM)',f(per(E+L),3),'MJ/L',`ไฟฟ้า ${f(per(E),3)} · LPG ${f(per(L),3)}`),
+    kc('Solar Rooftop',f(sol,0),'kWh',`${f(pea+sol>0?sol/(pea+sol)*100:null,1)}% ของ PEA+Solar`)].join('');
+  chart($('yc-prod'),{series:[{n:'Glass',c:col('c-glass'),v:Y.glass.map((v,i)=>ok(i)?v:null)},{n:'PET',c:col('c-pet'),v:Y.pet.map((v,i)=>ok(i)?v:null)}],stack:true,unit:'L',d:0});
+  hbars($('yc-mix'),[{n:'Glass',v:G/1e6,c:'--c-glass'},{n:'PET',v:PT/1e6,c:'--c-pet'}],'--c-glass','ล้านลิตร',2);
+  chart($('yc-lpg'),{series:[{n:'LPG',c:col('c-lpg'),v:Y.lpg.map((v,i)=>ok(i)?v:null)}],unit:'MJ',d:0,H:230});
+  chart($('yc-esm'),{series:[{n:'SEC รวม',c:col('c-esm'),v:secArr(i=>Y.kwh[i]*3.6+(Y.lpg[i]||0))}],line:true,unit:'MJ/L',d:3,ref:per(E+L),H:230});
+  table($('yt-dash'),['เดือน','ยอดผลิต (L)','Glass (L)','PET (L)','LPG (MJ)','SEC รวม MJ/L'],MN.map((m,i)=>[m,f(Y.total[i]),f(Y.glass[i]),f(Y.pet[i]),f(Y.lpg[i]),ok(i)?f((Y.kwh[i]*3.6+(Y.lpg[i]||0))/Y.total[i],3):'–']));
+  // --- หน้า 2: SEC
+  $('yk-sec').innerHTML=[kc('SEC รวม (ไฟฟ้า+LPG)',f(per(E+L),3),'MJ/L','ค่า ESM ในช่วงที่เลือก','hero2'),
+    kc('SEC ไฟฟ้า',f(per(E),3),'MJ/L',`${f(P>0?sumR(Y.kwh,vr)/P*1000:null,2)} kWh / 1,000 L`),
+    kc('SEC LPG',f(per(L),3),'MJ/L',`${f(L/49.59,0)} kg`),
+    kc('ยอดผลิตในช่วง',f(P/1e6,2),'ล้านลิตร',`${vr.length} เดือนที่มีข้อมูล`)].join('');
+  chart($('yc-secstack'),{series:[{n:'ไฟฟ้า',c:col('c-elec'),v:secArr(i=>Y.kwh[i]*3.6)},{n:'LPG',c:col('c-lpg'),v:secArr(i=>Y.lpg[i]||0)}],stack:true,unit:'MJ/L',d:3});
+  chart($('yc-kwhkl'),{series:[{n:'kWh/1,000L',c:col('c-esm'),v:secArr(i=>Y.kwh[i]*1000)}],line:true,unit:'kWh/1,000L',d:2,ref:P>0?sumR(Y.kwh,vr)/P*1000:null,H:230});
+  hbars($('yc-secdept'),Y.depts.filter(d=>!/พรีฟอร์ม/.test(d.name)).map(d=>({n:d.name,v:P>0?sumR(d.vals,vr)*3.6/P:0,c:'--c-elec'})).sort((a,b)=>b.v-a.v),'--c-elec','MJ/L',4);
+  table($('yt-sec'),['เดือน','ไฟฟ้า MJ/L','LPG MJ/L','รวม MJ/L','kWh/1,000L'],MN.map((m,i)=>{const t=Y.total[i],p=t>0;return [m,p?f(Y.kwh[i]*3.6/t,3):'–',p?f((Y.lpg[i]||0)/t,3):'–',p?f((Y.kwh[i]*3.6+(Y.lpg[i]||0))/t,3):'–',p?f(Y.kwh[i]*1000/t,2):'–'];}));
+  // --- หน้า 3: ไฟฟ้า & Solar
+  $('yk-elec').innerHTML=[kc('ไฟฟ้าที่ใช้รวม',f(pea+sol,0),'kWh',`ไม่รวมพรีฟอร์ม ${f(kwhAll,0)} kWh (ใช้คำนวณ SEC)`,'hero2'),
+    kc('ซื้อจาก PEA',f(pea,0),'kWh',`${f(pea+sol>0?pea/(pea+sol)*100:null,1)}% ของ PEA+Solar`),
+    kc('Solar Rooftop',f(sol,0),'kWh',`${f(pea+sol>0?sol/(pea+sol)*100:null,1)}% ของ PEA+Solar`),
+    kc('ผลประหยัดจาก Solar',f(sav,0),'บาท','ตามแถว "ผลประหยัดรายเดือน" ในไฟล์')].join('');
+  const has=i=>(Y.pea[i]||0)+(Y.solar[i]||0)>0;
+  chart($('yc-ps'),{series:[{n:'PEA',c:col('c-pea'),v:Y.pea.map((v,i)=>has(i)?v:null)},{n:'Solar Rooftop',c:col('c-solar'),v:Y.solar.map((v,i)=>has(i)?v:null)}],stack:true,unit:'kWh',d:0});
+  chart($('yc-share'),{series:[{n:'สัดส่วน Solar',c:col('c-solar'),v:Y.solar.map((v,i)=>has(i)?v/((Y.pea[i]||0)+v)*100:null)}],line:true,unit:'%',d:1,H:260});
+  chart($('yc-save'),{series:[{n:'ผลประหยัด',c:col('c-pea'),v:Y.saving.map((v,i)=>has(i)?v:null)}],unit:'บาท',d:0,H:230});
+  hbars($('yc-dept'),Y.depts.map(d=>({n:d.name,v:sumR(d.vals,r),c:'--c-elec'})).sort((a,b)=>b.v-a.v),'--c-elec','kWh',0);
+  table($('yt-elec'),['เดือน','ไฟฟ้ารวม (kWh)','PEA (kWh)','Solar (kWh)','Solar %','ผลประหยัด (บาท)'],MN.map((m,i)=>[m,f(Y.kwh[i]),f(Y.pea[i]),f(Y.solar[i]),has(i)?f(Y.solar[i]/((Y.pea[i]||0)+Y.solar[i])*100,1):'–',f(Y.saving[i])]));
+}
+function importYear(file){
+  const msgs=document.querySelectorAll('.y-msg'), say=t=>msgs.forEach(m=>m.textContent=t);
+  if(typeof XLSX==='undefined'){ say('โหลดตัวอ่าน Excel ไม่ได้ — ต้องต่ออินเทอร์เน็ต'); return; }
+  const fr=new FileReader();
+  fr.onload=()=>{ try{ Y=parseYear(XLSX.read(fr.result,{type:'array'}),file.name); say('โหลดแล้ว: '+file.name); render(); }catch(e){ say('นำเข้าไม่สำเร็จ: '+e.message); } };
+  fr.onerror=()=>say('อ่านไฟล์ไม่ได้'); fr.readAsArrayBuffer(file);
+}
+document.querySelectorAll('.y-xl').forEach(i=>i.onchange=e=>{ if(e.target.files[0]) importYear(e.target.files[0]); e.target.value=''; });
+document.querySelectorAll('.y-range').forEach(s=>s.onchange=e=>{ range=e.target.value; document.querySelectorAll('.y-range').forEach(x=>x.value=range); render(); });
+window.renderYear=render; window.importYear=importYear; window.getYearData=()=>Y;
+render();
+})();
+
+
 applyPeriod();
 renderAll();
-{const h=location.hash.slice(1); if(['sec','elec','iso','pic','enpi'].includes(h)) showPage(h);}
+{const h=location.hash.slice(1); if(['sec','elec','iso','pic','enpi','y-dash','y-sec','y-elec'].includes(h)) showPage(h);}
 </script>
 </body>
 </html>
